@@ -294,8 +294,8 @@ html.lenis, html.lenis body { height: auto; }
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
-    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
-    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
+    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Slack PM</span><span>Code2040</span><span>Brandeis</span>
+    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Slack PM</span><span>Code2040</span><span>Brandeis</span>
   </div></div>
   </div>
 
@@ -307,13 +307,12 @@ html.lenis, html.lenis body { height: auto; }
           <button type="button" id="f-all" data-filter="all" aria-pressed="true">All<sup></sup></button>
           <button type="button" id="f-venture" data-filter="venture" aria-pressed="false">Ventures<sup></sup></button>
           <button type="button" id="f-code" data-filter="code" aria-pressed="false">Code<sup></sup></button>
-          <button type="button" id="f-class" data-filter="class" aria-pressed="false">Class<sup></sup></button>
-          <button type="button" id="f-community" data-filter="community" aria-pressed="false">Community<sup></sup></button>
+          <button type="button" id="f-class" data-filter="class" aria-pressed="false">Program<sup></sup></button>
         </div>
       </div>
     </div>
 
-    <article class="feature item" data-kinds="venture code class">
+    <article class="feature item" data-kinds="venture code">
       <div class="wrap feature-grid">
         <div>
           <p class="meta mono">FOUNDER &amp; CEO · FOUNDED AUG 2025 · BUILT IN BUS 131</p>
@@ -348,33 +347,38 @@ html.lenis, html.lenis body { height: auto; }
 
     <div class="wrap">
       <ol class="index" id="index">
+        <li class="row item" data-kinds="venture code" data-seed="7">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <h3>PartyReady</h3>
+            <p class="course">Party-planning marketplace · Founder &amp; CEO</p>
+            <p class="desc">Plan a birthday, graduation or small party in one app. PartyReady matches you with vetted local vendors, adds a personalized gift if you want one, and lets you track the setup like an Uber driver.</p>
+            <ul>
+              <li>100+ customer interviews to find what people actually needed</li>
+              <li>20 local vendors recruited; 21 parties run</li>
+              <li>Stripe Connect pays vendors automatically: 10% customer fee, 15% vendor commission</li>
+            </ul>
+            <p class="stack mono">NEXT.JS / STRIPE CONNECT / CLOUDFLARE WORKERS</p>
+            <a class="link" href="https://github.com/ishimwe-netizen/SHOWUP" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          </div>
+          <div class="side"><span class="kind venture">Venture</span><span class="when">Aug 2025–now</span></div>
+        </li>
+
         <li class="row item" data-kinds="venture code" data-seed="11">
           <canvas aria-hidden="true"></canvas>
           <div class="body">
-            <h3>Stillpoint app</h3>
-            <p class="desc">A pocket first-aid kit for your mind, built for students and busy professionals. Guided breathing, a "Let it out" journal that replies with kind next steps, a focus timer, a Zen Canvas for doodling, and Lumie, a pet that grows through five stages as you check in.</p>
+            <h3>Stillpoint</h3>
+            <p class="course">Wellness app and wristband</p>
+            <p class="desc">A pocket first-aid kit for your mind, built for students. The app has guided breathing, a "Let it out" journal that replies with kind next steps, a focus timer, a Zen Canvas for doodling, and Lumie, a pet that grows as you check in. The next step is a wristband that measures how fast you recover from stress, not just how stressed you are.</p>
             <ul>
               <li>Smart Calendar finds free moments for a break through Google Calendar</li>
               <li>AI coach on Gemini and GPT; auth and edge functions on Supabase</li>
               <li>20+ user interviews to position it as "refueling," not meditation</li>
+              <li>Wristband concept reads heart rate, skin, temperature and movement, and lets you tag moments as good or bad so it can tell excitement from worry</li>
             </ul>
-            <p class="stack mono">REACT / TYPESCRIPT / SUPABASE / LLM APIS</p>
+            <p class="stack mono">REACT / TYPESCRIPT / SUPABASE / LLM APIS / WEARABLES</p>
           </div>
           <div class="side"><span class="kind venture">Venture</span><span class="when">2025–now</span></div>
-        </li>
-
-        <li class="row item" data-kinds="venture" data-seed="23">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Stillpoint band</h3>
-            <p class="desc">A wristband that measures how fast you recover from stress, not just how stressed you are. It reads heart rate, skin, temperature and movement, times how long you take to settle, and lets you tag each moment as good or bad so it can tell excitement from worry.</p>
-            <ul>
-              <li>Planned two-week prototype test against self-reported mood</li>
-              <li>Tests whether a one-minute breathing reset shortens recovery</li>
-            </ul>
-            <p class="stack mono">HARDWARE CONCEPT / PRODUCT SPEC</p>
-          </div>
-          <div class="side"><span class="kind venture">Venture</span><span class="when">Nov 2026</span></div>
         </li>
 
         <li class="row item" data-kinds="code" data-seed="131">
@@ -433,73 +437,12 @@ html.lenis, html.lenis body { height: auto; }
           <div class="side"><span class="kind class">Program</span><span class="when">Oct–Nov 2026</span></div>
         </li>
 
-        <li class="row item" data-kinds="class" data-seed="53">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Unlocking Hidden Potential</h3>
-            <p class="course">First-Year Seminar: Storytelling in Business, Prof. Katrin Fischer</p>
-            <p class="desc">A research paper on Sandra Aguebor, Nigeria's first female mechanic, and her Lady Mechanic Initiative, which has trained hundreds of women from vulnerable backgrounds. I argued she is a changemaker because she breaks a taboo, creates paid work, and changes what people believe women can do.</p>
-          </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Oct 2025</span></div>
-        </li>
 
-        <li class="row item" data-kinds="class" data-seed="67">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Rwanda's mountain gorillas</h3>
-            <p class="course">Biology research paper</p>
-            <p class="desc">How do the mountain gorillas of the Virunga differ from other gorillas? I compared coat length, facial shape and body proportions using iNaturalist observations and published research, then weighed all five mechanisms of evolution as explanations.</p>
-          </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Oct 2026</span></div>
-        </li>
 
-        <li class="row item" data-kinds="class" data-seed="71">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Species on campus</h3>
-            <p class="course">Biology field project</p>
-            <p class="desc">I surveyed ten organisms around Brandeis, from gray birch and English ivy to the rabbits behind East Quad, built a character matrix, drew a phylogenetic tree, and wrote an evolutionary narrative on monophyletic groups and convergent evolution.</p>
-          </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Oct 2026</span></div>
-        </li>
 
-        <li class="row item" data-kinds="class" data-seed="83">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>The Spirit of Athens</h3>
-            <p class="course">Introduction to Philosophy</p>
-            <p class="desc">A ship's planks are replaced one by one while someone builds a second ship from the old planks. Which one is the original? My take on the Ship of Theseus, and why it can't be both.</p>
-          </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Oct 2026</span></div>
-        </li>
 
-        <li class="row item" data-kinds="class" data-seed="97">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Singer and the drowning child</h3>
-            <p class="course">Introduction to Philosophy, Essay 2</p>
-            <p class="desc">Peter Singer says we're wrong not to give to fight poverty. I tested the distance and "others could help" objections and sided with him, while arguing we should also fix root causes and make room for duties to family.</p>
-          </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Nov 2026</span></div>
-        </li>
 
-        <li class="row item" data-kinds="community" data-seed="101">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>Together We Inspire</h3>
-            <p class="desc">An English program I founded in Rwanda that teaches primary students through games and activities. A peer-mentor model doubled enrollment from 60 to 120 and has kept it running for more than three years. It now serves 250+ students.</p>
-          </div>
-          <div class="side"><span class="kind">Community</span><span class="when">2021–now</span></div>
-        </li>
 
-        <li class="row item" data-kinds="community" data-seed="113">
-          <canvas aria-hidden="true"></canvas>
-          <div class="body">
-            <h3>STAR Speech &amp; Next Gen Talk</h3>
-            <p class="desc">As student government president at Agahozo-Shalom Youth Village, I started two programs that train students in public speaking and leadership, and led the weekly cabinet that spoke for students in school policy decisions.</p>
-          </div>
-          <div class="side"><span class="kind">Community</span><span class="when">2024–2025</span></div>
-        </li>
       </ol>
       <p class="empty" id="empty" hidden>Nothing here yet.</p>
     </div>
