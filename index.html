@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Denis Ishimwe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Denis (Pacifique) Ishimwe: Brandeis business student from Rwanda, founder of PartyReady and Stillpoint. Projects, class work and experience.">
+<meta name="description" content="Denis (Pacifique) Ishimwe: Computer Science and Business student at Brandeis from Rwanda, founder of PartyReady. Projects, class work and experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -216,11 +216,36 @@ html.lenis, html.lenis body { height: auto; }
 .contact.stack { background: var(--red); }
 .js-motion .reveal { transform: translateY(80px) scale(.98); }
 .js-motion .reveal.in { transform: none; }
+/* Window opening.
+   1) On load, two imigongo shutters cover the screen and swing open on their hinges.
+   2) As Projects, Work and Contact scroll up, each opens from the center outward like a window. */
+.shutters { display: none; }
+.js-motion .shutters { display: block; position: fixed; inset: 0; z-index: 60; perspective: 1800px; pointer-events: none; }
+.sh { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--black); backface-visibility: hidden; transition: transform 1.5s cubic-bezier(.7, 0, .2, 1); box-shadow: inset 0 0 0 6px var(--black); }
+.sh canvas { display: block; width: 100%; height: 100%; }
+.sh.l { left: 0; transform-origin: 0 50%; }
+.sh.r { right: 0; transform-origin: 100% 50%; }
+.sh.l::after, .sh.r::after { content: ""; position: absolute; top: 50%; width: 14px; height: 64px; margin-top: -32px; background: var(--red); border: 3px solid var(--white); }
+.sh.l::after { right: 18px; } .sh.r::after { left: 18px; }
+.sh-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; margin: 0; background: var(--white); color: var(--black); border: 3px solid var(--black); padding: 10px 18px; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.25rem, 3vw, 2rem); transition: opacity .35s ease, transform .5s var(--ease); white-space: nowrap; }
+.shutters.open .sh.l { transform: rotateY(-108deg); }
+.shutters.open .sh.r { transform: rotateY(108deg); }
+.shutters.open .sh-word { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+.shutters.gone { display: none; }
+.js-motion .hero .reveal, .js-motion #hero-h1 .ln > span { transition-delay: calc(var(--d, 0s) + .95s); }
+.js-motion main > .win { clip-path: inset(0 var(--win, 0%) 0 var(--win, 0%)); }
+.js-motion main > .win::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--win, 0%); right: var(--win, 0%); border-left: 4px solid var(--black); border-right: 4px solid var(--black); opacity: var(--frame, 0); pointer-events: none; z-index: 3; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js-motion')}catch(e){}</script>
 </head>
 <body>
+
+<div class="shutters" id="shutters" aria-hidden="true">
+  <div class="sh l"><canvas></canvas></div>
+  <div class="sh r"><canvas></canvas></div>
+  <p class="sh-word">Muraho!</p>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -243,7 +268,7 @@ html.lenis, html.lenis body { height: auto; }
       <div class="hero-copy">
         <p class="muraho">Muraho!<small>“hello” in Kinyarwanda</small></p>
         <h1 class="split" id="hero-h1"><span class="ln"><span>Denis</span></span><span class="ln pac"><span>Pacifique</span></span><span class="ln"><span>Ishimwe</span></span></h1>
-        <p class="lede">I grew up in Rwanda and now study business at Brandeis. I build things for real people: <b>PartyReady</b>, a party-planning marketplace live in Boston; <b>Stillpoint</b>, a wellness app for stressed students; and an English program back home that has taught 250+ kids.</p>
+        <p class="lede">I grew up in Rwanda and now study Computer Science and Business at Brandeis. I turn what people need into working software: <b>PartyReady</b>, a party-planning marketplace in Boston; <b>GOMPEIDORO</b>, an AI study platform; <b>CashCourse</b>, a financial literacy app; and an English program back home that has taught 250+ kids.</p>
         <p class="route" aria-label="From Kigali, Rwanda to Waltham, Massachusetts"><span>KIGALI 1.94°S</span><i></i><span>WALTHAM 42.37°N</span></p>
         <div class="actions">
           <a class="btn red" href="#imishinga">See the work ↓</a>
@@ -262,19 +287,19 @@ html.lenis, html.lenis body { height: auto; }
   <section class="facts" aria-label="Quick facts">
     <div class="wrap">
       <div class="fact"><b><span data-count="250">250</span><em>+</em></b><span>students in the English program I founded in Rwanda in 2021</span></div>
-      <div class="fact"><b><span data-count="21">21</span></b><span>parties planned and run through PartyReady since the August 2026 launch</span></div>
-      <div class="fact"><b>1<em>/</em>50</b><span>Mercedes-Benz Fellows, picked from 1,000+ applicants</span></div>
-      <div class="fact"><b>’29</b><span>Brandeis, B.A. Business with a Finance minor. Wien International Scholar</span></div>
+      <div class="fact"><b><span data-count="21">21</span></b><span>parties planned and run through PartyReady, my party-planning marketplace</span></div>
+      <div class="fact"><b><span data-count="100">100</span><em>+</em></b><span>students using GOMPEIDORO, my AI study platform, within four weeks of launch</span></div>
+      <div class="fact"><b>’29</b><span>Brandeis, B.S. Computer Science and B.A. Business. Wien International Scholar</span></div>
     </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
-    <span>PartyReady</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
-    <span>PartyReady</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
+    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
+    <span>PartyReady</span><span>GOMPEIDORO</span><span>CashCourse</span><span>Stillpoint</span><span>Tetris</span><span>Together We Inspire</span><span>Mountain gorillas</span><span>Spirit of Athens</span><span>Slack PM</span><span>Lady Mechanic</span>
   </div></div>
   </div>
 
-  <section id="imishinga" class="stack">
+  <section id="imishinga" class="stack win">
     <div class="wrap sec">
       <div class="sec-head">
         <h2><small>Imishinga · projects</small>Things I've made</h2>
@@ -291,14 +316,14 @@ html.lenis, html.lenis body { height: auto; }
     <article class="feature item" data-kinds="venture code class">
       <div class="wrap feature-grid">
         <div>
-          <p class="meta mono">FOUNDER &amp; CEO · 2026–NOW · STARTED IN BUS 131</p>
+          <p class="meta mono">FOUNDER &amp; CEO · FOUNDED AUG 2025 · BUILT IN BUS 131</p>
           <h3>Party<span class="up">Ready</span></h3>
           <p class="tag">Uber for birthdays and small parties. Just enjoy.</p>
           <div class="copy">
             <p>Pick the occasion (a birthday, a graduation, a pet's birthday, an airport welcome for someone coming home) and design every detail: decor, music, cake, catering, headcount. PartyReady matches you with vetted local vendors, adds a personalized gift if you want one, and lets you track the setup the way you'd track an Uber driver.</p>
-            <p>It began as my MVP project in BUS 131 at Brandeis, where I pitched it and wrote weekly traction reports from real users and vendors. My co-founder Bryant Boakye leads engineering.</p>
+            <p>I ran 100+ customer interviews to find what people actually needed, recruited 20 local vendors, and built it as a Next.js marketplace. Stripe Connect pays vendors automatically, with a 10% customer fee and a 15% vendor commission. It was also my MVP project in BUS 131 at Brandeis. My co-founder Bryant Boakye works on engineering.</p>
           </div>
-          <p class="stack mono">NEXT.JS / CLOUDFLARE WORKERS / STRIPE CONNECT / TWO-SIDED MARKETPLACE</p>
+          <p class="stack mono">NEXT.JS / STRIPE CONNECT / CLOUDFLARE WORKERS / CUSTOMER DISCOVERY</p>
           <p style="margin-top:18px"><a href="https://github.com/ishimwe-netizen/SHOWUP" target="_blank" rel="noopener">Code on GitHub ↗</a></p>
         </div>
         <div>
@@ -313,9 +338,9 @@ html.lenis, html.lenis body { height: auto; }
             </ol>
           </div>
           <div class="mini-stats">
+            <div><b data-count="100">100</b><span>customer interviews, and counting</span></div>
+            <div><b data-count="20">20</b><span>local vendors recruited</span></div>
             <div><b data-count="21">21</b><span>parties run, 20 of them birthdays</span></div>
-            <div><b data-count="15">15</b><span>early users</span></div>
-            <div><b>2</b><span>bakeries signed</span></div>
           </div>
         </div>
       </div>
@@ -352,6 +377,36 @@ html.lenis, html.lenis body { height: auto; }
           <div class="side"><span class="kind venture">Venture</span><span class="when">Nov 2026</span></div>
         </li>
 
+        <li class="row item" data-kinds="code" data-seed="131">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <h3>GOMPEIDORO</h3>
+            <p class="course">Gamified study platform</p>
+            <p class="desc">An AI-powered study platform that turns studying into a game. I built and launched it with Python, JavaScript, Java and Gemini AI, and it reached 100 users across three student clubs in four weeks.</p>
+            <ul>
+              <li>AI workflow automation cut reviewer time by 50%</li>
+              <li>Improved REST API p95 load performance by 60%</li>
+            </ul>
+            <p class="stack mono">PYTHON / JAVASCRIPT / JAVA / GEMINI AI / REST APIS</p>
+          </div>
+          <div class="side"><span class="kind">Code</span><span class="when">Aug 2026</span></div>
+        </li>
+
+        <li class="row item" data-kinds="code" data-seed="149">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <h3>CashCourse</h3>
+            <p class="course">Financial literacy app</p>
+            <p class="desc">A financial literacy app with eight interactive modules, built in Python and Streamlit. In a 45-student pilot, 90% of students finished it.</p>
+            <ul>
+              <li>Generative AI Q&amp;A cut response time by 45%</li>
+              <li>Reduced manual information lookups by 70%</li>
+            </ul>
+            <p class="stack mono">PYTHON / STREAMLIT / GENERATIVE AI</p>
+          </div>
+          <div class="side"><span class="kind">Code</span><span class="when">Nov 2026</span></div>
+        </li>
+
         <li class="row item" data-kinds="code" data-seed="37">
           <canvas aria-hidden="true"></canvas>
           <div class="body">
@@ -367,7 +422,7 @@ html.lenis, html.lenis body { height: auto; }
           <canvas aria-hidden="true"></canvas>
           <div class="body">
             <h3>Team bonding on Slack</h3>
-            <p class="course">Product management case study</p>
+            <p class="course">Possible Tech Industry Career Accelerator, Cohort 21</p>
             <p class="desc">Playing PM at Slack, I worked on how coworkers, especially remote ones, get to know each other. Before proposing anything, I wrote the data questions and user interviews I'd need:</p>
             <ul>
               <li>Do remote workers message fewer coworkers?</li>
@@ -375,7 +430,7 @@ html.lenis, html.lenis body { height: auto; }
               <li>Do new hires who meet other teams in their first 90 days stay longer?</li>
             </ul>
           </div>
-          <div class="side"><span class="kind class">Class</span><span class="when">Nov 2026</span></div>
+          <div class="side"><span class="kind class">Program</span><span class="when">Oct–Nov 2026</span></div>
         </li>
 
         <li class="row item" data-kinds="class" data-seed="53">
@@ -450,29 +505,38 @@ html.lenis, html.lenis body { height: auto; }
     </div>
   </section>
 
-  <section id="akazi" class="stack">
+  <section id="akazi" class="stack win">
     <div class="wrap sec">
       <div class="sec-head"><h2><small>Akazi · work</small>Where I've worked</h2></div>
       <div class="work-grid">
         <ol class="jobs">
-          <li><span class="when">Apr 2026 – now</span><div><h3>Branda <span>Head of Strategy &amp; Partnerships</span></h3><p>Build partnerships with Brandeis departments and student groups; work with 20+ undergrads across mobile development and product.</p></div></li>
-          <li><span class="when">Dec 2025 – now</span><div><h3>Brandeis Admissions <span>Admissions Fellow</span></h3><p>Lead 50+ tours, interviews and info sessions a semester; answer 100+ prospective-student inquiries in Slate.</p></div></li>
+          <li><span class="when">Oct 2025 – now</span><div><h3>Brandeis Admissions <span>Admissions Fellow</span></h3><p>Represent Brandeis to 500+ prospective students and families a year through 3–5 tours a week, info sessions and 20+ interviews a semester. Coordinate 10+ recruitment events and admitted-student shadow days, and answer 50+ inquiries in Slate CRM within three business days.</p></div></li>
           <li><span class="when">Dec 2025 – now</span><div><h3>Brandeis Advancement <span>Phonathon Associate</span></h3><p>3,000+ calls to alumni, parents and students, on a team that raised $350K for the university.</p></div></li>
+          <li><span class="when">2025 – now</span><div><h3>Branda <span>Software Engineer, now Head of Strategy &amp; Partnerships</span></h3><p>Built Swift interfaces and REST API integrations for a campus app serving 10,000+ students, working in Agile with Git and Figma; engagement rose a reported 50%. Now lead partnerships with Brandeis departments and student groups.</p></div></li>
           <li><span class="when">Jun – Sep 2023</span><div><h3>Bridge2Rwanda <span>Special Event Coordinator</span></h3><p>Designed a community-service curriculum for 30–50+ students and ran 10+ camp events, all on time.</p></div></li>
           <li><span class="when">Jun – Sep 2022</span><div><h3>Giants of Africa <span>Logistics &amp; Management Associate</span></h3><p>Drove 40,000+ ticket sales and managed travel for 5 NBA players, saving the organization $20,000.</p></div></li>
         </ol>
         <div style="display:grid;gap:40px;align-content:start">
           <div class="box">
-            <h3>Fellowships</h3>
-            <div class="item"><b>200+</b><strong>BETA, VP of Events</strong><span>Brandeis Entrepreneurship Tech Association. Ran the 2025 launch event.</span></div>
+            <h3>Education</h3>
+            <div class="item"><strong>Brandeis University</strong><span>B.S. Computer Science and B.A. Business, expected May 2029. Wien International Scholar.</span></div>
+            <div class="item"><span class="k">Coursework</span><span>Data Structures and Algorithms, Advanced Java, Discrete Structures, Web and iOS Development, Financial Accounting, Microeconomics, Macroeconomics, Marketing Management, Innovation in Entrepreneurship</span></div>
+          </div>
+          <div class="box">
+            <h3>Leadership</h3>
+            <div class="item"><b>1 of 90</b><strong>Code2040 Fellow</strong><span>10-month national fellowship on technical careers, mentorship and equity in tech.</span></div>
             <div class="item"><b>1 of 50</b><strong>Mercedes-Benz Fellowship</strong><span>Chosen from 1,000+ applicants.</span></div>
-            <div class="item"><b>1 of 90</b><strong>I am a Global Fellow</strong><span>10-month national program on racial equity in tech.</span></div>
+            <div class="item"><b>200+</b><strong>BETA, VP of Outings</strong><span>Brandeis Entrepreneurship and Tech Association, which helps students start companies and find opportunities.</span></div>
+            <div class="item"><strong>ColorStack, Member</strong><span>National computer science community for technical career resources and industry networking.</span></div>
+            <div class="item"><strong>Possible Tech Career Accelerator, Cohort 21</strong><span>5-week program on product development, business strategy and agentic AI tools.</span></div>
           </div>
           <div class="box">
             <h3>Toolkit</h3>
-            <div class="item"><span class="k">Product &amp; design</span><span>User interviews, Figma wireframes, rapid prototyping, mobile UX</span></div>
-            <div class="item"><span class="k">Business</span><span>Market research, customer discovery, pitch decks, financial modeling</span></div>
-            <div class="item"><span class="k">AI &amp; code</span><span>Prompt design, OpenAI and Gemini APIs, React, TypeScript, JavaScript</span></div>
+            <div class="item"><span class="k">Programming &amp; databases</span><span>Python, Java, JavaScript, C#, Swift, HTML, CSS, MySQL</span></div>
+            <div class="item"><span class="k">Frameworks</span><span>React, Next.js, Django, Express, Streamlit, MongoDB, Supabase, Unity</span></div>
+            <div class="item"><span class="k">AI &amp; APIs</span><span>OpenAI API, Gemini AI, REST APIs, prompt design</span></div>
+            <div class="item"><span class="k">Tools</span><span>Excel (PivotTables, XLOOKUP), Tableau, Power Automate, Git, GitHub, Figma, Agile, Slate CRM, Stripe Connect</span></div>
+            <div class="item"><span class="k">Product &amp; business</span><span>Customer interviews, market research, pitch decks, financial modeling</span></div>
             <div class="item"><span class="k">Languages</span><span>Kinyarwanda, English, learning French</span></div>
           </div>
         </div>
@@ -480,13 +544,13 @@ html.lenis, html.lenis body { height: auto; }
     </div>
   </section>
 
-  <section class="contact stack" id="contact">
+  <section class="contact stack win" id="contact">
     <div class="wrap">
       <p class="mono">03 · CONTACT</p>
       <h2 data-split><span class="drift" data-drift="-1">Let's build</span><br><span class="drift" data-drift="1">something.</span></h2>
       <p>I'm looking for internships, collaborators, and anyone working on marketplaces, wellness or education.</p>
       <div class="row2">
-        <span class="email" id="email">ishimwe@brandeis.edu</span>
+        <span class="email" id="email">ishimwepacifique08@gmail.com</span>
         <button class="btn" type="button" id="copy-email">Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/denis-ishimwe-823a76238/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
@@ -571,6 +635,22 @@ html.lenis, html.lenis body { height: auto; }
 
   function all() { drawHero(); drawTiles(); }
   all();
+
+  /* Shutters: imigongo doors that swing open on load */
+  var shut = document.getElementById('shutters');
+  if (document.documentElement.classList.contains('js-motion') && shut) {
+    Array.prototype.forEach.call(shut.querySelectorAll('canvas'), function (cv, side) {
+      var g = setup(cv), r = rng(side ? 404 : 303), sz = g.w < 260 ? 52 : 84;
+      var c2 = Math.ceil(g.w / sz), r2 = Math.ceil(g.h / sz);
+      for (var i = 0; i < r2; i++) for (var j = 0; j < c2; j++) {
+        var cell = cellPick(r);
+        var x = side ? j * sz : g.w - (j + 1) * sz; /* tile out from the center seam */
+        drawCell(g.c, x, i * sz, sz, cell);
+      }
+    });
+    setTimeout(function () { shut.classList.add('open'); }, 450);
+    setTimeout(function () { shut.classList.add('gone'); }, 2100);
+  }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(all, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTiles);
 
@@ -705,6 +785,13 @@ html.lenis, html.lenis body { height: auto; }
       if (next) { var t = next.getBoundingClientRect().top; p = Math.max(0, Math.min(1, 1 - t / innerHeight)); }
       stacks[i].style.transform = p > 0 ? 'scale(' + (1 - p * 0.06).toFixed(4) + ')' : '';
       stacks[i].style.setProperty('--cover', (p * 0.55).toFixed(3));
+      if (stacks[i].classList.contains('win')) {
+        var top = stacks[i].getBoundingClientRect().top;
+        var o = Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight * 0.95)));
+        o = o * o * (3 - 2 * o);
+        stacks[i].style.setProperty('--win', ((1 - o) * 48).toFixed(2) + '%');
+        stacks[i].style.setProperty('--frame', o < 0.995 ? 1 : 0);
+      }
     }
   }
   function frame(now) {
